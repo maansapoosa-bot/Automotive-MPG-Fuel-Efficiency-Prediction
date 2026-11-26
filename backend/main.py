@@ -7,10 +7,10 @@ import logging
 import math
 import warnings
 from contextlib import asynccontextmanager
-from typing import Any
+from typing import Any, Optional
 
 # Suppress sklearn version mismatch warnings — model loads and predicts correctly
-warnings.filterwarnings("ignore", category=UserWarning, module="sklearn"), Optional
+warnings.filterwarnings("ignore", category=UserWarning, module="sklearn")
 
 import joblib
 import numpy as np
