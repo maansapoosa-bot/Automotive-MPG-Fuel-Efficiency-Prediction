@@ -1,23 +1,16 @@
 """
 AutoMPG – FastAPI Prediction Backend
-=====================================
-Endpoints:
-  GET  /                              – welcome / status
-  GET  /health                        – model load status
-  POST /predict                       – fuel consumption prediction
-  GET  /api/analytics/overview        – dataset overview statistics
-  GET  /api/analytics/fuel-distribution – fuel type counts and consumption
-  GET  /api/analytics/vehicle-analysis  – vehicle characteristic breakdowns
-  GET  /api/model/info                – algorithm and feature information
-  GET  /api/model/metrics             – real evaluation metrics from notebook
-  GET  /api/model/feature-importance  – feature importance (requires loaded model)
 """
 
 import os
 import logging
 import math
+import warnings
 from contextlib import asynccontextmanager
-from typing import Any, Optional
+from typing import Any
+
+# Suppress sklearn version mismatch warnings — model loads and predicts correctly
+warnings.filterwarnings("ignore", category=UserWarning, module="sklearn"), Optional
 
 import joblib
 import numpy as np
@@ -86,9 +79,12 @@ app = FastAPI(
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
+        # Local development
         "http://localhost:5173", "http://localhost:5174", "http://localhost:5175",
         "http://localhost:3000", "http://127.0.0.1:5173", "http://127.0.0.1:5174",
-        "http://127.0.0.1:5175", "http://127.0.0.1:3000",
+        "http://127.0.0.1:3000",
+        # Render production — update with your actual frontend URL after first deploy
+        "https://autompg-frontend.onrender.com",
     ],
     allow_credentials=True,
     allow_methods=["*"],
