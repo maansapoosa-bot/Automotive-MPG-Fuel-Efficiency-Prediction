@@ -19,7 +19,7 @@ services:
     staticPublishPath: dist
     envVars:
       - key: VITE_API_URL
-        sync: false   # set manually in Render dashboard after backend deploys
+        sync: false
     routes:
       - type: rewrite
         source: /*
