@@ -83,8 +83,12 @@ app.add_middleware(
         "http://localhost:5173", "http://localhost:5174", "http://localhost:5175",
         "http://localhost:3000", "http://127.0.0.1:5173", "http://127.0.0.1:5174",
         "http://127.0.0.1:3000",
-        # Render production — update with your actual frontend URL after first deploy
+        # Render — backend serving frontend on same domain
+        "https://automotive-mpg-fuel-efficiency-prediction.onrender.com",
+        # Render — separate frontend service (if deployed separately)
         "https://autompg-frontend.onrender.com",
+        # Vercel — add your Vercel URL here once deployed
+        "https://autompg-app.vercel.app",
     ],
     allow_credentials=True,
     allow_methods=["*"],
